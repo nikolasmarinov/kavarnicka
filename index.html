@@ -44,6 +44,14 @@
     .item-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{color:var(--coffee);font-weight:900}
     .add-button{min-width:40px;height:40px;border:0;border-radius:12px;background:var(--coffee);color:white;font-size:1.2rem;font-weight:900}.add-button:hover{background:var(--dark);transform:scale(1.05)}
     .empty-search{grid-column:1/-1;border:1px dashed var(--line);border-radius:18px;padding:38px;text-align:center;color:var(--muted)}
+    .chess-launch{height:44px;width:max-content;margin-top:18px;border:1px solid rgba(255,255,255,.5);border-radius:13px;background:transparent;color:white;padding:0 16px;font-weight:850}.chess-launch:hover{background:rgba(255,255,255,.12)}
+    .chess-game{margin-top:24px;border:1px solid var(--line);border-radius:24px;background:var(--paper);padding:clamp(16px,4vw,28px);box-shadow:var(--shadow)}
+    .chess-board{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,480px);aspect-ratio:1;margin:18px auto;border:5px solid var(--coffee);border-radius:8px;overflow:hidden}
+    .chess-square{border:0;border-radius:0;padding:0;display:grid;place-items:center;aspect-ratio:1;font-size:clamp(1.7rem,8vw,3rem);line-height:1}
+    .chess-square.light{background:#f4dfc5;color:#39271e}.chess-square.dark{background:#9c6845;color:#fff8ee}
+    .chess-square.selected{box-shadow:inset 0 0 0 5px #e6ad54}.chess-square.last-move{background:#e8c66c}
+    #chessStatus{text-align:center;font-weight:800;min-height:1.5em}
+    .chess-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.chess-actions button{height:44px;border:0;border-radius:11px;background:var(--coffee);color:white;padding:0 16px;font-weight:900}.chess-actions .secondary{background:#ead9ca;color:#503522}
     .order-card{position:sticky;top:102px;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--paper);box-shadow:var(--shadow)}
     .order-head{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 14px}.order-head h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.35rem}
     .clear-button{border:0;background:transparent;color:var(--danger);font-size:.82rem;font-weight:800}.cart-list{max-height:290px;overflow-y:auto;padding:0 20px}
@@ -67,11 +75,18 @@
     <div class="header-actions"><div class="langs"><button class="lang active" id="cz" type="button">CZ</button><button class="lang" id="bg" type="button">BG</button></div><button class="cart-shortcut" id="cartShortcut" type="button">🛒<span class="cart-count" id="cartCount">0</span></button></div>
   </div></header>
   <main>
-    <section class="hero"><div class="hero-copy"><p class="eyebrow" id="eyebrow">Čerstvě uvařeno</p><h1 id="heroTitle">Malé potěšení na každý den.</h1><p class="hero-subtitle" id="heroSubtitle">Vyber si oblíbený nápoj nebo sladkost a vytvoř si vlastní objednávku.</p></div><div class="hero-art"></div></section>
-    <div class="shop-layout">
+    <section class="hero"><div class="hero-copy"><p class="eyebrow" id="eyebrow">Čerstvě uvařeno</p><h1 id="heroTitle">Malé potěšení na každý den.</h1><p class="hero-subtitle" id="heroSubtitle">Vyber si oblíbený nápoj nebo sladkost a vytvoř si vlastní objednávku.</p><button class="chess-launch" id="chessStart" type="button">♟ Zahraj si šachy s robotem</button></div><div class="hero-art"></div></section>
+    <div class="shop-layout" id="shop-layout">
       <section class="catalog"><div class="catalog-tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Hledat v menu"></label><div class="categories" id="categories"></div></div><div class="menu" id="menu"></div></section>
       <aside class="order-card" id="orderCard"><div class="order-head"><h2 id="orderTitle">Tvoje objednávka</h2><button class="clear-button" id="clear" type="button">Vymazat</button></div><div class="cart-list" id="cart"></div><div class="order-summary"><div class="total-row"><span id="totalLabel">Celkem</span><strong><span id="total">0</span> <span id="currency">Kč</span></strong></div><button class="checkout-button" id="checkout" type="button" disabled>Pokračovat k platbě</button></div></aside>
     </div>
+    <section id="chessGame" class="chess-game hidden">
+      <h2 id="chessTitle">Šachy proti robotovi</h2>
+      <p id="chessInstructions">Hraješ bílými. Klikni na figurku a potom na cílové políčko.</p>
+      <div id="chessStatus" aria-live="polite"></div>
+      <div id="chessBoard" class="chess-board" role="grid" aria-label="Šachovnice"></div>
+      <div class="chess-actions"><button id="chessNew" type="button">Nová hra</button><button id="chessBack" class="secondary" type="button">Zpět do kavárny</button></div>
+    </section>
     <div class="extras">
       <section class="panel" id="paymentPanel"><h3 id="paymentTitle">Platba</h3><label class="field-label" id="payLabel" for="payment">Kolik zaplatíš?</label><div class="row"><input class="field" id="payment" type="number" min="0" step="1" placeholder="Částka"><button class="primary-small" id="pay" type="button">Zaplatit</button></div><p class="result" id="change"></p><div class="donation-area hidden" id="donationArea"><label class="field-label" id="donateLabel" for="donation">Kolik chceš darovat na Robux?</label><div class="row"><input class="field" id="donation" type="number" min="0" step="1" value="0"><button class="primary-small" id="donate" type="button">Darovat</button></div><p class="result" id="donationResult"></p></div></section>
       <section class="panel"><h3 id="ratingTitle">Ohodnoť naši kavárničku</h3><label class="field-label" id="ratingLabel" for="rating">Hodnocení od 1 do 5:</label><div class="row"><input class="field" id="rating" type="number" min="1" max="5" step="1" placeholder="1–5"><button class="primary-small" id="rate" type="button">Odeslat</button></div><p class="stars" id="ratingResult"></p></section>
@@ -81,16 +96,16 @@
   <div class="toast" id="toast" role="status"></div>
   <script>
     const translations={
-      cs:{brand:"Naše kavárnička",eyebrow:"Čerstvě uvařeno",heroTitle:"Malé potěšení na každý den.",heroSubtitle:"Vyber si oblíbený nápoj nebo sladkost a vytvoř si vlastní objednávku.",search:"Hledat v menu",all:"Vše",hot:"Horké",cold:"Chladné",desserts:"Sladké",order:"Tvoje objednávka",empty:"Ještě sis nic nevybral.",clear:"Vymazat",total:"Celkem",currency:"Kč",checkout:"Pokračovat k platbě",add:"Přidat",remove:"Ubrat",payment:"Platba",payLabel:"Kolik zaplatíš?",pay:"Zaplatit",amount:"Částka",notEnough:"To nestačí! Chybí ti",paid:"Děkujeme za nákup! Vracíme ti",donation:"Kolik chceš darovat na Robux?",donate:"Darovat",donated:"Děkujeme za dar",remaining:"Zbývá ti",rating:"Ohodnoť naši kavárničku",ratingLabel:"Hodnocení od 1 do 5:",rate:"Odeslat",ratingThanks:"Děkujeme za hodnocení!",ratingError:"Zadej číslo od 1 do 5!",paymentError:"Zadej platnou částku!",donationError:"Dar musí být od 0 do výše vrácených peněz.",footer:"Děkujeme za návštěvu! ❤️",added:"Přidáno do objednávky",items:[["Kakao",50,"☕","Horké"],["Cappuccino",54,"☕","Horké"],["Coffee",70,"☕","Horké"],["Matcha",150,"🍵","Horké"],["Capri-Sun",20,"🧃","Chladné"],["Prosecco",79,"🍾","Chladné"],["Rosé Prosecco",99,"🍾","Chladné"],["Christmas Santa koktejl",249,"🎅","Chladné"],["Pikachu dort",500,"⚡","Sladké"]]},
-      bg:{brand:"Нашето кафене",eyebrow:"Свежо приготвено",heroTitle:"Малко удоволствие за всеки ден.",heroSubtitle:"Избери любимата си напитка или сладкиш и състави своята поръчка.",search:"Търси в менюто",all:"Всички",hot:"Топли",cold:"Студени",desserts:"Сладки",order:"Твоята поръчка",empty:"Още не си избрал нищо.",clear:"Изчисти",total:"Общо",currency:"лв.",checkout:"Продължи към плащане",add:"Добави",remove:"Махни",payment:"Плащане",payLabel:"Колко ще платиш?",pay:"Плати",amount:"Сума",notEnough:"Сумата не е достатъчна! Не ти достигат",paid:"Благодарим за покупката! Рестото ти е",donation:"Колко искаш да дариш за Robux?",donate:"Дарявай",donated:"Благодарим за дарението от",remaining:"Остават ти",rating:"Оцени нашето кафене",ratingLabel:"Оценка от 1 до 5:",rate:"Изпрати",ratingThanks:"Благодарим за оценката!",ratingError:"Въведи число от 1 до 5!",paymentError:"Въведи валидна сума!",donationError:"Дарението трябва да е от 0 до размера на рестото.",footer:"Благодарим за посещението! ❤️",added:"Добавено към поръчката",items:[["Какао",50,"☕","Топли"],["Капучино",54,"☕","Топли"],["Кафе",70,"☕","Топли"],["Матча",150,"🍵","Топли"],["Capri-Sun",20,"🧃","Студени"],["Просеко",79,"🍾","Студени"],["Розе просеко",99,"🍾","Студени"],["Коледен коктейл Santa",249,"🎅","Студени"],["Торта Pikachu",500,"⚡","Сладки"]]}
+      cs:{brand:"Naše kavárnička",eyebrow:"Čerstvě uvařeno",heroTitle:"Malé potěšení na každý den.",heroSubtitle:"Vyber si oblíbený nápoj nebo sladkost a vytvoř si vlastní objednávku.",chessStart:"♟ Zahraj si šachy s robotem",chessTitle:"Šachy proti robotovi",chessInstructions:"Hraješ bílými. Klikni na figurku a potom na cílové políčko.",chessNew:"Nová hra",chessBack:"Zpět do kavárny",chessYourTurn:"Jsi na tahu.",chessBotTurn:"Robot přemýšlí…",chessCheck:"Šach!",chessCheckmate:"Šachmat! Vyhrál",chessStalemate:"Remíza – pat.",chessWhite:"bílý",chessBlack:"černý",search:"Hledat v menu",all:"Vše",hot:"Horké",cold:"Chladné",desserts:"Sladké",order:"Tvoje objednávka",empty:"Ještě sis nic nevybral.",clear:"Vymazat",total:"Celkem",currency:"Kč",checkout:"Pokračovat k platbě",add:"Přidat",remove:"Ubrat",payment:"Platba",payLabel:"Kolik zaplatíš?",pay:"Zaplatit",amount:"Částka",notEnough:"To nestačí! Chybí ti",paid:"Děkujeme za nákup! Vracíme ti",donation:"Kolik chceš darovat na Robux?",donate:"Darovat",donated:"Děkujeme za dar",remaining:"Zbývá ti",rating:"Ohodnoť naši kavárničku",ratingLabel:"Hodnocení od 1 do 5:",rate:"Odeslat",ratingThanks:"Děkujeme za hodnocení!",ratingError:"Zadej číslo od 1 do 5!",paymentError:"Zadej platnou částku!",donationError:"Dar musí být od 0 do výše vrácených peněz.",footer:"Děkujeme za návštěvu! ❤️",added:"Přidáno do objednávky",items:[["Kakao",50,"☕","Horké"],["Cappuccino",54,"☕","Horké"],["Coffee",70,"☕","Horké"],["Matcha",150,"🍵","Horké"],["Capri-Sun",20,"🧃","Chladné"],["Prosecco",79,"🍾","Chladné"],["Rosé Prosecco",99,"🍾","Chladné"],["Christmas Santa koktejl",249,"🎅","Chladné"],["Pikachu dort",500,"⚡","Sladké"]]},
+      bg:{brand:"Нашето кафене",eyebrow:"Свежо приготвено",heroTitle:"Малко удоволствие за всеки ден.",heroSubtitle:"Избери любимата си напитка или сладкиш и състави своята поръчка.",chessStart:"♟ Играй шах с робота",chessTitle:"Шах срещу робота",chessInstructions:"Ти играеш с белите. Натисни фигура и след това целевото поле.",chessNew:"Нова игра",chessBack:"Назад към кафенето",chessYourTurn:"Ти си на ход.",chessBotTurn:"Роботът мисли…",chessCheck:"Шах!",chessCheckmate:"Мат! Победи",chessStalemate:"Равенство – пат.",chessWhite:"белите",chessBlack:"черните",search:"Търси в менюто",all:"Всички",hot:"Топли",cold:"Студени",desserts:"Сладки",order:"Твоята поръчка",empty:"Още не си избрал нищо.",clear:"Изчисти",total:"Общо",currency:"лв.",checkout:"Продължи към плащане",add:"Добави",remove:"Махни",payment:"Плащане",payLabel:"Колко ще платиш?",pay:"Плати",amount:"Сума",notEnough:"Сумата не е достатъчна! Не ти достигат",paid:"Благодарим за покупката! Рестото ти е",donation:"Колко искаш да дариш за Robux?",donate:"Дарявай",donated:"Благодарим за дарението от",remaining:"Остават ти",rating:"Оцени нашето кафене",ratingLabel:"Оценка от 1 до 5:",rate:"Изпрати",ratingThanks:"Благодарим за оценката!",ratingError:"Въведи число от 1 до 5!",paymentError:"Въведи валидна сума!",donationError:"Дарението трябва да е от 0 до размера на рестото.",footer:"Благодарим за посещението! ❤️",added:"Добавено към поръчката",items:[["Какао",50,"☕","Топли"],["Капучино",54,"☕","Топли"],["Кафе",70,"☕","Топли"],["Матча",150,"🍵","Топли"],["Capri-Sun",20,"🧃","Студени"],["Просеко",79,"🍾","Студени"],["Розе просеко",99,"🍾","Студени"],["Коледен коктейл Santa",249,"🎅","Студени"],["Торта Pikachu",500,"⚡","Сладки"]]}
     };
     let lang="cs",cart={},changeAmount=0,paid=false,activeCategory="all",toastTimer;
     const $=id=>document.getElementById(id),tr=()=>translations[lang];
     function showToast(message){clearTimeout(toastTimer);$("toast").textContent=message;$("toast").classList.add("show");toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1800)}
     function setLanguage(next){
       lang=next;activeCategory="all";document.documentElement.lang=lang;$("cz").classList.toggle("active",lang==="cs");$("bg").classList.toggle("active",lang==="bg");const t=tr();
-      [["brandName","brand"],["eyebrow","eyebrow"],["heroTitle","heroTitle"],["heroSubtitle","heroSubtitle"],["orderTitle","order"],["clear","clear"],["totalLabel","total"],["currency","currency"],["checkout","checkout"],["paymentTitle","payment"],["payLabel","payLabel"],["pay","pay"],["donateLabel","donation"],["donate","donate"],["ratingTitle","rating"],["ratingLabel","ratingLabel"],["rate","rate"],["footer","footer"]].forEach(([id,key])=>$(id).textContent=t[key]);
-      $("search").placeholder=t.search;$("payment").placeholder=t.amount;renderCategories();renderMenu();renderCart();
+      [["brandName","brand"],["eyebrow","eyebrow"],["heroTitle","heroTitle"],["heroSubtitle","heroSubtitle"],["chessStart","chessStart"],["chessTitle","chessTitle"],["chessInstructions","chessInstructions"],["chessNew","chessNew"],["chessBack","chessBack"],["orderTitle","order"],["clear","clear"],["totalLabel","total"],["currency","currency"],["checkout","checkout"],["paymentTitle","payment"],["payLabel","payLabel"],["pay","pay"],["donateLabel","donation"],["donate","donate"],["ratingTitle","rating"],["ratingLabel","ratingLabel"],["rate","rate"],["footer","footer"]].forEach(([id,key])=>$(id).textContent=t[key]);
+      $("search").placeholder=t.search;$("payment").placeholder=t.amount;renderCategories();renderMenu();renderCart();renderChess();
     }
     function renderCategories(){
       $("categories").innerHTML="";const keys=[["all",tr().all],[lang==="cs"?"Horké":"Топли",tr().hot],[lang==="cs"?"Chladné":"Студени",tr().cold],[lang==="cs"?"Sladké":"Сладки",tr().desserts]];
@@ -117,6 +132,102 @@
     $("pay").onclick=()=>{const total=cartTotal(),amount=Number($("payment").value);if(!Number.isFinite(amount)||amount<0||$("payment").value===""){$("change").textContent=tr().paymentError;return}if(amount<total){$("change").textContent=`${tr().notEnough} ${total-amount} ${tr().currency}.`;return}changeAmount=amount-total;paid=true;$("change").textContent=`${tr().paid} ${changeAmount} ${tr().currency}.`;$("donationArea").classList.toggle("hidden",changeAmount<=0);$("donation").max=changeAmount;$("donation").value=0};
     $("donate").onclick=()=>{const amount=Number($("donation").value);if(!paid||!Number.isInteger(amount)||amount<0||amount>changeAmount){$("donationResult").textContent=tr().donationError;return}changeAmount-=amount;$("donationResult").textContent=`${tr().donated} ${amount} ${tr().currency}. ${tr().remaining} ${changeAmount} ${tr().currency}.`;$("donation").max=changeAmount};
     $("rate").onclick=()=>{const n=Number($("rating").value);$("ratingResult").textContent=Number.isInteger(n)&&n>=1&&n<=5?tr().ratingThanks+" "+"⭐".repeat(n):tr().ratingError};
+    let chessState,selectedSquare=null,lastChessMove=null,botThinking=false,botTimer=null;
+    const chessGlyphs={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+    const chessPieceNames={K:["král","king"],Q:["dáma","queen"],R:["věž","rook"],B:["střelec","bishop"],N:["kůň","knight"],P:["pěšec","pawn"]};
+    const chessValues={p:100,n:320,b:330,r:500,q:900,k:20000};
+    function initialChessState(){return {board:["r","n","b","q","k","b","n","r",..."pppppppp",...Array(32).fill(null),..."PPPPPPPP","R","N","B","Q","K","B","N","R"],turn:"w",castling:"KQkq",ep:null}}
+    function cloneChessState(s){return {board:s.board.slice(),turn:s.turn,castling:s.castling,ep:s.ep}}
+    function colorOf(piece){return piece===null?null:piece===piece.toUpperCase()?"w":"b"}
+    function fileOf(square){return square%8}
+    function rankOf(square){return Math.floor(square/8)}
+    function inside(file,rank){return file>=0&&file<8&&rank>=0&&rank<8}
+    function findKing(state,color){return state.board.indexOf(color==="w"?"K":"k")}
+    function squareAttacked(state,square,byColor){
+      const f=fileOf(square),r=rankOf(square),board=state.board,pawnRank=r+(byColor==="w"?1:-1);
+      for(const df of [-1,1]){const pf=f+df;if(inside(pf,pawnRank)&&board[pawnRank*8+pf]===(byColor==="w"?"P":"p"))return true}
+      for(const [df,dr] of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]){const nf=f+df,nr=r+dr;if(inside(nf,nr)&&board[nr*8+nf]===(byColor==="w"?"N":"n"))return true}
+      for(const [df,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
+        let nf=f+df,nr=r+dr,distance=1;
+        while(inside(nf,nr)){const piece=board[nr*8+nf];if(piece){if(colorOf(piece)===byColor){const p=piece.toLowerCase();if(p==="q"||(distance===1&&p==="k")||(Math.abs(df)+Math.abs(dr)===1&&p==="r")||(Math.abs(df)+Math.abs(dr)===2&&p==="b"))return true}break}nf+=df;nr+=dr;distance++}
+      }
+      return false;
+    }
+    function inCheck(state,color){const king=findKing(state,color);return king<0||squareAttacked(state,king,color==="w"?"b":"w")}
+    function pseudoChessMoves(state,from){
+      const board=state.board,piece=board[from],color=colorOf(piece),kind=piece.toLowerCase(),f=fileOf(from),r=rankOf(from),moves=[];
+      const add=(nf,nr,extra={})=>{if(inside(nf,nr)){const to=nr*8+nf;if(colorOf(board[to])!==color)moves.push({from,to,...extra})}};
+      if(kind==="p"){
+        const dir=color==="w"?-1:1,start=color==="w"?6:1,last=color==="w"?0:7,nr=r+dir;
+        if(inside(f,nr)&&!board[nr*8+f]){add(f,nr,nr===last?{promotion:color==="w"?"Q":"q"}:{});const twoRank=r+dir*2;if(r===start&&!board[twoRank*8+f])add(f,twoRank)}
+        for(const df of [-1,1]){const nf=f+df;if(!inside(nf,nr))continue;const to=nr*8+nf;if(colorOf(board[to])===(color==="w"?"b":"w"))add(nf,nr,nr===last?{promotion:color==="w"?"Q":"q"}:{});else if(to===state.ep)moves.push({from,to,enPassant:true})}
+      }else if(kind==="n"){
+        for(const [df,dr] of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]])add(f+df,r+dr);
+      }else if(kind==="k"){
+        for(let df=-1;df<=1;df++)for(let dr=-1;dr<=1;dr++)if(df||dr)add(f+df,r+dr);
+        const home=color==="w"?60:4,enemy=color==="w"?"b":"w";
+        if(from===home&&!inCheck(state,color)){
+          if(state.castling.includes(color==="w"?"K":"k")&&!board[home+1]&&!board[home+2]&&board[home+3]===(color==="w"?"R":"r")&&!squareAttacked(state,home+1,enemy)&&!squareAttacked(state,home+2,enemy))moves.push({from,to:home+2,castle:"king"});
+          if(state.castling.includes(color==="w"?"Q":"q")&&!board[home-1]&&!board[home-2]&&!board[home-3]&&board[home-4]===(color==="w"?"R":"r")&&!squareAttacked(state,home-1,enemy)&&!squareAttacked(state,home-2,enemy))moves.push({from,to:home-2,castle:"queen"});
+        }
+      }else{
+        const dirs=kind==="r"?[[1,0],[-1,0],[0,1],[0,-1]]:kind==="b"?[[1,1],[1,-1],[-1,1],[-1,-1]]:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+        for(const [df,dr] of dirs){let nf=f+df,nr=r+dr;while(inside(nf,nr)){const to=nr*8+nf;if(!board[to])moves.push({from,to});else{if(colorOf(board[to])!==color)moves.push({from,to});break}nf+=df;nr+=dr}}
+      }
+      return moves;
+    }
+    function applyChessMove(state,move){
+      const next=cloneChessState(state),piece=next.board[move.from],captured=move.enPassant?next.board[move.to+(colorOf(piece)==="w"?8:-8)]:next.board[move.to];
+      next.board[move.to]=move.promotion||piece;next.board[move.from]=null;
+      if(move.enPassant)next.board[move.to+(colorOf(piece)==="w"?8:-8)]=null;
+      if(move.castle){const rookFrom=move.castle==="king"?move.from+3:move.from-4,rookTo=move.castle==="king"?move.from+1:move.from-1;next.board[rookTo]=next.board[rookFrom];next.board[rookFrom]=null}
+      if(piece.toLowerCase()==="k")next.castling=next.castling.replace(colorOf(piece)==="w"?/[KQ]/g:/[kq]/g,"");
+      if(piece.toLowerCase()==="r"){if(move.from===63)next.castling=next.castling.replace("K","");if(move.from===56)next.castling=next.castling.replace("Q","");if(move.from===7)next.castling=next.castling.replace("k","");if(move.from===0)next.castling=next.castling.replace("q","")}
+      if(captured?.toLowerCase()==="r"){if(move.to===63)next.castling=next.castling.replace("K","");if(move.to===56)next.castling=next.castling.replace("Q","");if(move.to===7)next.castling=next.castling.replace("k","");if(move.to===0)next.castling=next.castling.replace("q","")}
+      next.ep=piece.toLowerCase()==="p"&&Math.abs(move.to-move.from)===16?(move.to+move.from)/2:null;next.turn=colorOf(piece)==="w"?"b":"w";return next;
+    }
+    function legalChessMoves(state,color=state.turn){
+      const result=[];state.board.forEach((piece,from)=>{if(colorOf(piece)!==color)return;for(const move of pseudoChessMoves(state,from)){const next=applyChessMove(state,move);if(!inCheck(next,color))result.push(move)}});return result;
+    }
+    function chessResult(state){const moves=legalChessMoves(state);if(moves.length)return inCheck(state,state.turn)?"check":null;return inCheck(state,state.turn)?"checkmate":"stalemate"}
+    function chessStatus(){
+      const result=chessResult(chessState);
+      if(result==="checkmate")return `${tr().chessCheckmate} ${chessState.turn==="w"?tr().chessBlack:tr().chessWhite}!`;
+      if(result==="stalemate")return tr().chessStalemate;
+      return botThinking?tr().chessBotTurn:`${chessState.turn==="w"?tr().chessYourTurn:tr().chessBotTurn}${result==="check"?` ${tr().chessCheck}`:""}`;
+    }
+    function renderChess(){
+      if(!chessState)return;
+      const board=$("chessBoard"),result=chessResult(chessState);board.innerHTML="";
+      chessState.board.forEach((piece,square)=>{
+        const button=document.createElement("button"),file=fileOf(square),rank=rankOf(square);button.type="button";button.className=`chess-square ${(file+rank)%2?"dark":"light"}`;
+        if(selectedSquare===square)button.classList.add("selected");if(lastChessMove&&(lastChessMove.from===square||lastChessMove.to===square))button.classList.add("last-move");
+        button.textContent=piece?chessGlyphs[piece]:"";button.setAttribute("role","gridcell");const sq=`${"abcdefgh"[file]}${8-rank}`,desc=piece?chessPieceNames[piece.toUpperCase()][lang==="cs"?0:1]:"";
+        button.setAttribute("aria-label",desc?`${desc} ${sq}`:sq);button.disabled=botThinking||chessState.turn!=="w"||!!result;button.onclick=()=>clickChessSquare(square);board.append(button);
+      });
+      $("chessStatus").textContent=chessStatus();
+    }
+    function makeChessMove(move){
+      chessState=applyChessMove(chessState,move);lastChessMove=move;selectedSquare=null;renderChess();
+      if(chessState.turn==="b"&&!chessResult(chessState)){botThinking=true;renderChess();botTimer=setTimeout(makeBotMove,250)}
+    }
+    function clickChessSquare(square){
+      if(botThinking||chessState.turn!=="w"||chessResult(chessState))return;
+      const piece=chessState.board[square];if(selectedSquare===null){if(colorOf(piece)==="w"){selectedSquare=square;renderChess()}return}
+      if(colorOf(piece)==="w"){selectedSquare=square;renderChess();return}
+      const move=legalChessMoves(chessState,"w").find(m=>m.from===selectedSquare&&m.to===square);if(move)makeChessMove(move);else{selectedSquare=null;renderChess()}
+    }
+    function evaluateChess(state){
+      let score=0;state.board.forEach((piece,square)=>{if(!piece)return;const value=chessValues[piece.toLowerCase()],center=3.5-Math.abs(3.5-fileOf(square))+3.5-Math.abs(3.5-rankOf(square));score+=(colorOf(piece)==="b"?1:-1)*(value+(piece.toLowerCase()==="p"?center*4:piece.toLowerCase()==="n"||piece.toLowerCase()==="b"?center*3:0))});return score;
+    }
+    function chooseBotMove(state){
+      let best=-Infinity,choices=[];for(const move of legalChessMoves(state,"b")){const after=applyChessMove(state,move),replyMoves=legalChessMoves(after,"w"),score=replyMoves.length===0&&inCheck(after,"w")?100000:evaluateChess(after);if(score>best){best=score;choices=[move]}else if(score===best)choices.push(move)}return choices[Math.floor(Math.random()*choices.length)];
+    }
+    function makeBotMove(){botTimer=null;const move=chooseBotMove(chessState);if(move)chessState=applyChessMove(chessState,move);botThinking=false;lastChessMove=move||lastChessMove;renderChess()}
+    function newChessGame(){clearTimeout(botTimer);botTimer=null;chessState=initialChessState();selectedSquare=null;lastChessMove=null;botThinking=false;renderChess()}
+    $("chessStart").onclick=()=>{$("shop-layout").classList.add("hidden");document.querySelector(".extras").classList.add("hidden");$("chessGame").classList.remove("hidden");newChessGame();$("chessGame").scrollIntoView({behavior:"smooth",block:"start"})};
+    $("chessBack").onclick=()=>{clearTimeout(botTimer);botTimer=null;botThinking=false;$("chessGame").classList.add("hidden");$("shop-layout").classList.remove("hidden");document.querySelector(".extras").classList.remove("hidden")};
+    $("chessNew").onclick=newChessGame;
     setLanguage("cs");
   </script>
 </body>
