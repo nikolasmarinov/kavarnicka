@@ -1,197 +1,123 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naše kavárnička ☕</title>
-<style>
-:root{--brown:#6f432c;--cream:#fff8ee;--pink:#f5d6d0;--gold:#e6ad54}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(135deg,#fff8ee,#f8e5d8);color:#39271e;min-height:100vh}
-main{width:min(720px,92%);margin:38px auto;background:#fffdf9;border:1px solid #f0dfcf;border-radius:24px;padding:clamp(20px,5vw,42px);box-shadow:0 16px 50px #70462a18}
-header{text-align:center}
-h1{font-size:clamp(2rem,6vw,3rem);margin:8px 0;color:var(--brown)}
-.sub{color:#806957;margin:0 0 24px}
-button,.btn{border:0;border-radius:14px;padding:13px 20px;font-size:1rem;font-weight:700;cursor:pointer;background:var(--brown);color:white}
-button:hover{filter:brightness(1.1)}
-.langs{display:flex;justify-content:center;gap:10px;margin:20px 0}
-.langs button{background:#f1e4d8;color:var(--brown)}
-.langs button.active{background:var(--brown);color:white}
-#start{display:block;margin:22px auto 0;font-size:1.1rem;padding:16px 28px}
-.hidden{display:none!important}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:20px 0}
-.item{border:1px solid #efdfd0;border-radius:16px;padding:14px;background:#fffaf4;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.item button{padding:8px 12px;border-radius:10px}
-.panel{background:#fff5e9;border-radius:16px;padding:16px;margin:18px 0}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-input{padding:12px;border:1px solid #d9c5b4;border-radius:10px;font:inherit;min-width:0}
-input[type=number]{width:130px}
-label{display:block;font-weight:600;margin:12px 0 6px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.secondary{background:#ead9ca;color:#503522}
-#message{min-height:24px;font-weight:600;color:#6b472f}
-.stars{font-size:1.7rem;letter-spacing:3px}
-footer{text-align:center;color:#967f6d;font-size:.85rem;margin-top:24px}
-hr{border:0;border-top:1px solid #efdfd0;margin:22px 0}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5f3d2b">
+  <title>Naše kavárnička ☕</title>
+  <style>
+    :root{--coffee:#5f3d2b;--dark:#40281d;--cream:#fffaf3;--paper:#fffdf9;--peach:#f3dfcc;--muted:#806f62;--line:#eadcca;--danger:#a84c43;--shadow:0 20px 60px rgba(95,61,43,.13)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#34271f;background:radial-gradient(circle at 10% 10%,#f3dfcc,transparent 28rem),#fffaf4}
+    button,input{font:inherit} button{cursor:pointer}
+    .topbar{position:sticky;top:0;z-index:20;height:74px;display:flex;align-items:center;border-bottom:1px solid rgba(95,61,43,.08);background:rgba(255,250,243,.88);backdrop-filter:blur(16px)}
+    .topbar-inner{width:min(1180px,calc(100% - 36px));margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:11px;color:var(--dark);font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;font-weight:800}
+    .brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--coffee);color:white;box-shadow:0 8px 20px rgba(95,61,43,.18)}
+    .header-actions{display:flex;align-items:center;gap:8px}
+    .langs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:white}
+    .lang{min-width:42px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-weight:800}.lang.active{background:var(--coffee);color:white}
+    .cart-shortcut{position:relative;width:44px;height:44px;border:1px solid var(--line);border-radius:13px;background:white;color:var(--coffee);font-size:1.15rem}
+    .cart-count{position:absolute;right:-5px;top:-6px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--cream);border-radius:999px;background:#b98250;color:white;font-size:.72rem;font-weight:900}
+    main{width:min(1180px,calc(100% - 36px));margin:28px auto 40px}
+    .hero{min-height:244px;display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden;border-radius:30px;background:var(--coffee);box-shadow:var(--shadow);color:white}
+    .hero-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,58px)}
+    .eyebrow{margin:0 0 10px;color:#ecd7c1;font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+    .hero h1{margin:0;max-width:650px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.25rem,5vw,4.1rem);line-height:.96;letter-spacing:-.04em}
+    .hero-subtitle{max-width:540px;margin:16px 0 0;color:#f2dfce;line-height:1.6}
+    .hero-art{position:relative;min-height:244px;background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.14))}
+    .hero-art:before{content:"☕";position:absolute;right:12%;top:50%;transform:translateY(-50%) rotate(-8deg);font-size:clamp(7rem,16vw,11rem);filter:drop-shadow(0 24px 28px rgba(40,23,14,.28))}
+    .shop-layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;align-items:start;gap:24px;margin-top:28px}
+    .catalog-tools{display:grid;gap:12px;margin-bottom:16px}
+    .search{position:relative}.search span{position:absolute;left:16px;top:50%;transform:translateY(-50%)}
+    .search input{width:100%;height:48px;border:1px solid var(--line);border-radius:15px;outline:none;background:white;padding:0 16px 0 46px;color:#34271f}
+    .search input:focus{border-color:#b98250;box-shadow:0 0 0 4px rgba(185,130,80,.11)}
+    .categories{display:flex;gap:8px;overflow-x:auto}
+    .category{flex:0 0 auto;min-height:40px;border:1px solid var(--line);border-radius:999px;padding:8px 15px;background:white;color:var(--muted);font-weight:800}.category.active{border-color:var(--coffee);background:var(--coffee);color:white}
+    .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .item{min-height:146px;display:grid;grid-template-columns:82px 1fr;align-items:center;gap:14px;border:1px solid var(--line);border-radius:20px;padding:12px;background:rgba(255,253,249,.95);box-shadow:0 8px 24px rgba(95,61,43,.05);transition:.18s}
+    .item:hover{transform:translateY(-3px);border-color:#dbc5ad;box-shadow:0 16px 32px rgba(95,61,43,.10)}
+    .item-visual{height:122px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#f7eadc,#ead3b9);font-size:3.5rem}
+    .item-info{min-width:0;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:5px 3px}
+    .item-category{color:var(--muted);font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+    .item-name{margin:4px 0 10px;font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;line-height:1.18}
+    .item-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{color:var(--coffee);font-weight:900}
+    .add-button{min-width:40px;height:40px;border:0;border-radius:12px;background:var(--coffee);color:white;font-size:1.2rem;font-weight:900}.add-button:hover{background:var(--dark);transform:scale(1.05)}
+    .empty-search{grid-column:1/-1;border:1px dashed var(--line);border-radius:18px;padding:38px;text-align:center;color:var(--muted)}
+    .order-card{position:sticky;top:102px;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--paper);box-shadow:var(--shadow)}
+    .order-head{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 14px}.order-head h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.35rem}
+    .clear-button{border:0;background:transparent;color:var(--danger);font-size:.82rem;font-weight:800}.cart-list{max-height:290px;overflow-y:auto;padding:0 20px}
+    .cart-empty{margin:8px 0 20px;border:1px dashed var(--line);border-radius:14px;padding:24px 12px;text-align:center;color:var(--muted)}
+    .cart-row{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;border-bottom:1px solid #f1e7da;padding:10px 0}
+    .cart-emoji{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#f5eadc;font-size:1.35rem}.cart-name{min-width:0;font-size:.88rem;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .quantity{display:inline-flex;align-items:center;gap:7px;margin-top:5px}.quantity button{width:24px;height:24px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--coffee)}.qty-value{min-width:12px;text-align:center;font-size:.82rem}.cart-line-price{font-size:.86rem;font-weight:900}
+    .order-summary{margin:14px 20px 20px;border-radius:16px;background:#f8efe4;padding:14px}.total-row{display:flex;justify-content:space-between;align-items:center}.total-row span:first-child{color:var(--muted);font-weight:800}.total-row strong{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem}
+    .checkout-button{width:100%;height:48px;margin-top:12px;border:0;border-radius:13px;background:var(--coffee);color:white;font-weight:900}.checkout-button:disabled{cursor:not-allowed;opacity:.45}
+    .extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}.panel{border:1px solid var(--line);border-radius:22px;background:rgba(255,253,249,.92);padding:20px}.panel h3{margin:0 0 14px;font-family:Georgia,"Times New Roman",serif;font-size:1.16rem}
+    .field-label{display:block;margin-bottom:7px;color:var(--muted);font-size:.82rem;font-weight:800}.row{display:flex;gap:8px}.field{min-width:0;height:44px;flex:1;border:1px solid var(--line);border-radius:11px;outline:none;background:white;padding:0 12px}.field:focus{border-color:#b98250;box-shadow:0 0 0 3px rgba(185,130,80,.1)}
+    .primary-small{height:44px;border:0;border-radius:11px;background:var(--coffee);color:white;padding:0 14px;font-weight:900}.result{min-height:20px;margin:10px 0 0;color:#73866c;font-size:.86rem;font-weight:800}.hidden{display:none!important}.donation-area{margin-top:14px}.stars{min-height:22px;margin-top:10px;color:#c79039;font-size:1.25rem;letter-spacing:3px}
+    footer{margin:28px 0 8px;text-align:center;color:var(--muted);font-size:.82rem}.toast{position:fixed;left:50%;bottom:24px;z-index:30;transform:translate(-50%,30px);max-width:calc(100% - 32px);border-radius:12px;background:var(--dark);color:white;padding:12px 18px;opacity:0;pointer-events:none;transition:.25s;font-weight:800}.toast.show{transform:translate(-50%,0);opacity:1}
+    @media(max-width:900px){.shop-layout{grid-template-columns:1fr}.order-card{position:relative;top:0}.cart-list{max-height:220px}}
+    @media(max-width:680px){.topbar{height:66px}.topbar-inner,main{width:min(100% - 24px,1180px)}.brand-name{display:none}main{margin-top:16px}.hero{grid-template-columns:1fr;min-height:230px}.hero-copy{padding:34px 24px}.hero-art{display:none}.menu{grid-template-columns:1fr}.item{min-height:128px;grid-template-columns:72px 1fr}.item-visual{height:104px;font-size:3rem}.extras{grid-template-columns:1fr}.hero h1{font-size:2.5rem}}
+  </style>
 </head>
 <body>
-<main>
-<header>
-  <div style="font-size:2.5rem">☕ 🧁 🍵</div>
-  <h1 id="title">Naše kavárnička</h1>
-  <p class="sub" id="subtitle">Vyber si jazyk a pojď si objednat něco dobrého!</p>
-</header>
-
-<div class="langs">
-  <button id="cz" class="active" type="button">🇨🇿 Čeština</button>
-  <button id="bg" type="button">🇧🇬 Български</button>
-</div>
-
-<button id="start" type="button">Otevřít kavárničku ☕</button>
-
-<section id="app" class="hidden">
-  <h2 id="welcome">Vítej v naší kavárničce!</h2>
-  <p id="menuTitle"><b>MENU</b> – klikni na Přidat u toho, co chceš.</p>
-  <div class="menu" id="menu"></div>
-
-  <div class="panel">
-    <h3 id="orderTitle">Tvoje objednávka</h3>
-    <div id="cart"></div>
-    <p><b id="totalLabel">Celkem:</b> <span id="total">0</span> <span id="currency">Kč</span></p>
-    <div class="actions">
-      <button id="clear" class="secondary" type="button">Vymazat objednávku</button>
+  <header class="topbar"><div class="topbar-inner">
+    <div class="brand"><span class="brand-mark">☕</span><span class="brand-name" id="brandName">Naše kavárnička</span></div>
+    <div class="header-actions"><div class="langs"><button class="lang active" id="cz" type="button">CZ</button><button class="lang" id="bg" type="button">BG</button></div><button class="cart-shortcut" id="cartShortcut" type="button">🛒<span class="cart-count" id="cartCount">0</span></button></div>
+  </div></header>
+  <main>
+    <section class="hero"><div class="hero-copy"><p class="eyebrow" id="eyebrow">Čerstvě uvařeno</p><h1 id="heroTitle">Malé potěšení na každý den.</h1><p class="hero-subtitle" id="heroSubtitle">Vyber si oblíbený nápoj nebo sladkost a vytvoř si vlastní objednávku.</p></div><div class="hero-art"></div></section>
+    <div class="shop-layout">
+      <section class="catalog"><div class="catalog-tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Hledat v menu"></label><div class="categories" id="categories"></div></div><div class="menu" id="menu"></div></section>
+      <aside class="order-card" id="orderCard"><div class="order-head"><h2 id="orderTitle">Tvoje objednávka</h2><button class="clear-button" id="clear" type="button">Vymazat</button></div><div class="cart-list" id="cart"></div><div class="order-summary"><div class="total-row"><span id="totalLabel">Celkem</span><strong><span id="total">0</span> <span id="currency">Kč</span></strong></div><button class="checkout-button" id="checkout" type="button" disabled>Pokračovat k platbě</button></div></aside>
     </div>
-  </div>
-
-  <div class="panel">
-    <h3 id="paymentTitle">Platba</h3>
-    <label id="payLabel" for="payment">Kolik zaplatíš?</label>
-    <div class="row">
-      <input id="payment" type="number" min="0" step="1" placeholder="Částka">
-      <button id="pay" type="button">Zaplatit</button>
+    <div class="extras">
+      <section class="panel" id="paymentPanel"><h3 id="paymentTitle">Platba</h3><label class="field-label" id="payLabel" for="payment">Kolik zaplatíš?</label><div class="row"><input class="field" id="payment" type="number" min="0" step="1" placeholder="Částka"><button class="primary-small" id="pay" type="button">Zaplatit</button></div><p class="result" id="change"></p><div class="donation-area hidden" id="donationArea"><label class="field-label" id="donateLabel" for="donation">Kolik chceš darovat na Robux?</label><div class="row"><input class="field" id="donation" type="number" min="0" step="1" value="0"><button class="primary-small" id="donate" type="button">Darovat</button></div><p class="result" id="donationResult"></p></div></section>
+      <section class="panel"><h3 id="ratingTitle">Ohodnoť naši kavárničku</h3><label class="field-label" id="ratingLabel" for="rating">Hodnocení od 1 do 5:</label><div class="row"><input class="field" id="rating" type="number" min="1" max="5" step="1" placeholder="1–5"><button class="primary-small" id="rate" type="button">Odeslat</button></div><p class="stars" id="ratingResult"></p></section>
     </div>
-    <p id="change"></p>
-    <div id="donationArea" class="hidden">
-      <label id="donateLabel" for="donation">Kolik chceš darovat na Robux?</label>
-      <div class="row">
-        <input id="donation" type="number" min="0" step="1" value="0">
-        <button id="donate" type="button">Darovat</button>
-      </div>
-      <p id="donationResult"></p>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h3 id="ratingTitle">Ohodnoť naši kavárničku</h3>
-    <label id="ratingLabel" for="rating">Hodnocení od 1 do 5:</label>
-    <div class="row">
-      <input id="rating" type="number" min="1" max="5" step="1" placeholder="1–5">
-      <button id="rate" type="button">Odeslat hodnocení</button>
-    </div>
-    <p id="ratingResult" class="stars"></p>
-  </div>
-  <p id="message" aria-live="polite"></p>
-</section>
-<footer id="footer">Děkujeme za návštěvu! ❤️</footer>
-</main>
-<script>
-const translations = {
-cs: {
-title:"Naše kavárnička", subtitle:"Vyber si jazyk a pojď si objednat něco dobrého!",
-start:"Otevřít kavárničku ☕", welcome:"Vítej v naší kavárničce!",
-menuTitle:"MENU – klikni na Přidat u toho, co chceš.", add:"Přidat",
-orderTitle:"Tvoje objednávka", empty:"Zatím tu nic nemáš.", total:"Celkem:",
-currency:"Kč", clear:"Vymazat objednávku", paymentTitle:"Platba",
-payLabel:"Kolik zaplatíš?", pay:"Zaplatit", amount:"Částka",
-notEnough:"To nestačí! Chybí ti", paid:"Děkujeme za nákup! Vracíme ti",
-donateLabel:"Kolik chceš darovat na Robux?", donate:"Darovat",
-donated:"Děkujeme za dar", remaining:"Zbývá ti", ratingTitle:"Ohodnoť naši kavárničku",
-ratingLabel:"Hodnocení od 1 do 5:", rate:"Odeslat hodnocení",
-ratingThanks:"Děkujeme za hodnocení!", ratingError:"Zadej číslo od 1 do 5!",
-paymentError:"Zadej platnou částku!", donationError:"Dar musí být od 0 do výše vrácených peněz.",
-footer:"Děkujeme za návštěvu! ❤️", items:[
-["Kakao",50,"☕"],["Capri-Sun",20,"🧃"],["Coffee",70,"☕"],["Matcha",150,"🍵"],
-["Cappuccino",54,"☕"],["Prosecco",79,"🍾"],["Rosé Prosecco",99,"🍾"],
-["Christmas Santa koktejl LIMITED",249,"🎅"],["Pikachu dort",500,"⚡"]]
-},
-bg: {
-title:"Нашето кафене", subtitle:"Избери език и поръчай нещо вкусно!",
-start:"Отвори кафенето ☕", welcome:"Добре дошъл в нашето кафене!",
-menuTitle:"МЕНЮ – натисни Добави до това, което искаш.", add:"Добави",
-orderTitle:"Твоята поръчка", empty:"Все още няма продукти.", total:"Общо:",
-currency:"лв.", clear:"Изчисти поръчката", paymentTitle:"Плащане",
-payLabel:"Колко ще платиш?", pay:"Плати", amount:"Сума",
-notEnough:"Сумата не е достатъчна! Не ти достигат", paid:"Благодарим за покупката! Рестото ти е",
-donateLabel:"Колко искаш да дариш за Robux?", donate:"Дарявай",
-donated:"Благодарим за дарението от", remaining:"Остават ти", ratingTitle:"Оцени нашето кафене",
-ratingLabel:"Оценка от 1 до 5:", rate:"Изпрати оценка",
-ratingThanks:"Благодарим за оценката!", ratingError:"Въведи число от 1 до 5!",
-paymentError:"Въведи валидна сума!", donationError:"Дарението трябва да е от 0 до размера на рестото.",
-footer:"Благодарим за посещението! ❤️", items:[
-["Какао",50,"☕"],["Capri-Sun",20,"🧃"],["Кафе",70,"☕"],["Матча",150,"🍵"],
-["Капучино",54,"☕"],["Просеко",79,"🍾"],["Розе просеко",99,"🍾"],
-["Коледен коктейл Santa LIMITED",249,"🎅"],["Торта Pikachu",500,"⚡"]]
-}
-};
-let lang="cs", cart=[], changeAmount=0, paid=false;
-const $=id=>document.getElementById(id);
-function t(){return translations[lang]}
-function setLanguage(next){
- lang=next;
- $("cz").classList.toggle("active",lang==="cs");
- $("bg").classList.toggle("active",lang==="bg");
- document.documentElement.lang=lang;
- const map={title:"title",subtitle:"subtitle",start:"start",welcome:"welcome",menuTitle:"menuTitle",
- orderTitle:"orderTitle",totalLabel:"total",currency:"currency",clear:"clear",paymentTitle:"paymentTitle",
- payLabel:"payLabel",pay:"pay",donateLabel:"donateLabel",donate:"donate",ratingTitle:"ratingTitle",
- ratingLabel:"ratingLabel",rate:"rate",footer:"footer"};
- for(const [id,key] of Object.entries(map)) $(id).textContent=t()[key];
- $("payment").placeholder=t().amount;
- $("menu").innerHTML="";
- t().items.forEach((item,i)=>{
-   const div=document.createElement("div"); div.className="item";
-   const span=document.createElement("span"); span.textContent=`${item[2]} ${item[0]} – ${item[1]} ${t().currency}`;
-   const btn=document.createElement("button"); btn.textContent=t().add; btn.onclick=()=>addItem(i);
-   div.append(span,btn); $("menu").append(div);
- });
- renderCart();
-}
-function addItem(i){cart.push(i);renderCart();$("message").textContent="";}
-function renderCart(){
- $("cart").innerHTML="";
- if(!cart.length){$("cart").textContent=t().empty;}
- cart.forEach((i,n)=>{
-   const p=document.createElement("p"); p.textContent=`${t().items[i][2]} ${t().items[i][0]} – ${t().items[i][1]} ${t().currency}`;
-   $("cart").append(p);
- });
- $("total").textContent=cart.reduce((sum,i)=>sum+t().items[i][1],0);
-}
-$("cz").onclick=()=>setLanguage("cs");
-$("bg").onclick=()=>setLanguage("bg");
-$("start").onclick=()=>{$("app").classList.remove("hidden");$("start").classList.add("hidden");};
-$("clear").onclick=()=>{cart=[];paid=false;changeAmount=0;$("change").textContent="";$("donationArea").classList.add("hidden");renderCart();};
-$("pay").onclick=()=>{
- const total=cart.reduce((sum,i)=>sum+t().items[i][1],0), amount=Number($("payment").value);
- if(!Number.isFinite(amount)||amount<0||$("payment").value===""){ $("change").textContent=t().paymentError;return; }
- if(amount<total){$("change").textContent=`${t().notEnough} ${total-amount} ${t().currency}.`;return;}
- changeAmount=amount-total;paid=true;
- $("change").textContent=`${t().paid} ${changeAmount} ${t().currency}.`;
- $("donationArea").classList.toggle("hidden",changeAmount<=0);
- $("donation").max=changeAmount;$("donation").value=0;
-};
-$("donate").onclick=()=>{
- const amount=Number($("donation").value);
- if(!paid||!Number.isInteger(amount)||amount<0||amount>changeAmount){$("donationResult").textContent=t().donationError;return;}
- changeAmount-=amount;
- $("donationResult").textContent=`${t().donated} ${amount} ${t().currency}. ${t().remaining} ${changeAmount} ${t().currency}.`;
- $("donation").max=changeAmount;
-};
-$("rate").onclick=()=>{
- const n=Number($("rating").value);
- $("ratingResult").textContent=Number.isInteger(n)&&n>=1&&n<=5?t().ratingThanks+" "+"⭐".repeat(n):t().ratingError;
-};
-setLanguage("cs");
-</script>
+    <footer id="footer">Děkujeme za návštěvu! ❤️</footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+    const translations={
+      cs:{brand:"Naše kavárnička",eyebrow:"Čerstvě uvařeno",heroTitle:"Malé potěšení na každý den.",heroSubtitle:"Vyber si oblíbený nápoj nebo sladkost a vytvoř si vlastní objednávku.",search:"Hledat v menu",all:"Vše",hot:"Horké",cold:"Chladné",desserts:"Sladké",order:"Tvoje objednávka",empty:"Ještě sis nic nevybral.",clear:"Vymazat",total:"Celkem",currency:"Kč",checkout:"Pokračovat k platbě",add:"Přidat",remove:"Ubrat",payment:"Platba",payLabel:"Kolik zaplatíš?",pay:"Zaplatit",amount:"Částka",notEnough:"To nestačí! Chybí ti",paid:"Děkujeme za nákup! Vracíme ti",donation:"Kolik chceš darovat na Robux?",donate:"Darovat",donated:"Děkujeme za dar",remaining:"Zbývá ti",rating:"Ohodnoť naši kavárničku",ratingLabel:"Hodnocení od 1 do 5:",rate:"Odeslat",ratingThanks:"Děkujeme za hodnocení!",ratingError:"Zadej číslo od 1 do 5!",paymentError:"Zadej platnou částku!",donationError:"Dar musí být od 0 do výše vrácených peněz.",footer:"Děkujeme za návštěvu! ❤️",added:"Přidáno do objednávky",items:[["Kakao",50,"☕","Horké"],["Cappuccino",54,"☕","Horké"],["Coffee",70,"☕","Horké"],["Matcha",150,"🍵","Horké"],["Capri-Sun",20,"🧃","Chladné"],["Prosecco",79,"🍾","Chladné"],["Rosé Prosecco",99,"🍾","Chladné"],["Christmas Santa koktejl",249,"🎅","Chladné"],["Pikachu dort",500,"⚡","Sladké"]]},
+      bg:{brand:"Нашето кафене",eyebrow:"Свежо приготвено",heroTitle:"Малко удоволствие за всеки ден.",heroSubtitle:"Избери любимата си напитка или сладкиш и състави своята поръчка.",search:"Търси в менюто",all:"Всички",hot:"Топли",cold:"Студени",desserts:"Сладки",order:"Твоята поръчка",empty:"Още не си избрал нищо.",clear:"Изчисти",total:"Общо",currency:"лв.",checkout:"Продължи към плащане",add:"Добави",remove:"Махни",payment:"Плащане",payLabel:"Колко ще платиш?",pay:"Плати",amount:"Сума",notEnough:"Сумата не е достатъчна! Не ти достигат",paid:"Благодарим за покупката! Рестото ти е",donation:"Колко искаш да дариш за Robux?",donate:"Дарявай",donated:"Благодарим за дарението от",remaining:"Остават ти",rating:"Оцени нашето кафене",ratingLabel:"Оценка от 1 до 5:",rate:"Изпрати",ratingThanks:"Благодарим за оценката!",ratingError:"Въведи число от 1 до 5!",paymentError:"Въведи валидна сума!",donationError:"Дарението трябва да е от 0 до размера на рестото.",footer:"Благодарим за посещението! ❤️",added:"Добавено към поръчката",items:[["Какао",50,"☕","Топли"],["Капучино",54,"☕","Топли"],["Кафе",70,"☕","Топли"],["Матча",150,"🍵","Топли"],["Capri-Sun",20,"🧃","Студени"],["Просеко",79,"🍾","Студени"],["Розе просеко",99,"🍾","Студени"],["Коледен коктейл Santa",249,"🎅","Студени"],["Торта Pikachu",500,"⚡","Сладки"]]}
+    };
+    let lang="cs",cart={},changeAmount=0,paid=false,activeCategory="all",toastTimer;
+    const $=id=>document.getElementById(id),tr=()=>translations[lang];
+    function showToast(message){clearTimeout(toastTimer);$("toast").textContent=message;$("toast").classList.add("show");toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1800)}
+    function setLanguage(next){
+      lang=next;activeCategory="all";document.documentElement.lang=lang;$("cz").classList.toggle("active",lang==="cs");$("bg").classList.toggle("active",lang==="bg");const t=tr();
+      [["brandName","brand"],["eyebrow","eyebrow"],["heroTitle","heroTitle"],["heroSubtitle","heroSubtitle"],["orderTitle","order"],["clear","clear"],["totalLabel","total"],["currency","currency"],["checkout","checkout"],["paymentTitle","payment"],["payLabel","payLabel"],["pay","pay"],["donateLabel","donation"],["donate","donate"],["ratingTitle","rating"],["ratingLabel","ratingLabel"],["rate","rate"],["footer","footer"]].forEach(([id,key])=>$(id).textContent=t[key]);
+      $("search").placeholder=t.search;$("payment").placeholder=t.amount;renderCategories();renderMenu();renderCart();
+    }
+    function renderCategories(){
+      $("categories").innerHTML="";const keys=[["all",tr().all],[lang==="cs"?"Horké":"Топли",tr().hot],[lang==="cs"?"Chladné":"Студени",tr().cold],[lang==="cs"?"Sladké":"Сладки",tr().desserts]];
+      keys.forEach(([key,label])=>{const b=document.createElement("button");b.type="button";b.className="category"+(activeCategory===key?" active":"");b.textContent=label;b.onclick=()=>{activeCategory=key;renderCategories();renderMenu()};$("categories").append(b)});
+    }
+    function renderMenu(){
+      const query=$("search").value.trim().toLowerCase();$("menu").innerHTML="";let shown=0;
+      tr().items.forEach((item,index)=>{if(activeCategory!=="all"&&item[3]!==activeCategory||!item[0].toLowerCase().includes(query))return;shown++;const card=document.createElement("article");card.className="item";card.innerHTML=`<div class="item-visual">${item[2]}</div><div class="item-info"><div><div class="item-category">${item[3]}</div><h3 class="item-name">${item[0]}</h3></div><div class="item-bottom"><span class="price">${item[1]} ${tr().currency}</span><button class="add-button" type="button">+</button></div></div>`;card.querySelector("button").onclick=()=>addItem(index);$("menu").append(card)});
+      if(!shown){const e=document.createElement("div");e.className="empty-search";e.textContent=lang==="cs"?"Nic jsme nenalezli.":"Нищо не намерихме."; $("menu").append(e)}
+    }
+    function addItem(index){cart[index]=(cart[index]||0)+1;renderCart();showToast(tr().added)}
+    function changeQuantity(index,delta){cart[index]=(cart[index]||0)+delta;if(cart[index]<=0)delete cart[index];renderCart()}
+    function cartTotal(){return Object.entries(cart).reduce((sum,[index,qty])=>sum+tr().items[Number(index)][1]*qty,0)}
+    function cartCount(){return Object.values(cart).reduce((sum,qty)=>sum+qty,0)}
+    function renderCart(){
+      $("cart").innerHTML="";const entries=Object.entries(cart);
+      if(!entries.length){const e=document.createElement("p");e.className="cart-empty";e.textContent=tr().empty;$("cart").append(e)}
+      entries.forEach(([index,qty])=>{const i=Number(index),item=tr().items[i],row=document.createElement("div");row.className="cart-row";row.innerHTML=`<div class="cart-emoji">${item[2]}</div><div><div class="cart-name">${item[0]}</div><div class="quantity"><button type="button">−</button><span class="qty-value">${qty}</span><button type="button">+</button></div></div><div class="cart-line-price">${item[1]*qty} ${tr().currency}</div>`;const buttons=row.querySelectorAll("button");buttons[0].onclick=()=>changeQuantity(i,-1);buttons[1].onclick=()=>changeQuantity(i,1);$("cart").append(row)});
+      const total=cartTotal();$("total").textContent=total;$("cartCount").textContent=cartCount();$("checkout").disabled=total===0;
+    }
+    $("cz").onclick=()=>setLanguage("cs");$("bg").onclick=()=>setLanguage("bg");$("search").oninput=renderMenu;$("cartShortcut").onclick=()=>$("orderCard").scrollIntoView({behavior:"smooth"});
+    $("checkout").onclick=()=>$("paymentPanel").scrollIntoView({behavior:"smooth",block:"center"});
+    $("clear").onclick=()=>{cart={};paid=false;changeAmount=0;$("change").textContent="";$("donationArea").classList.add("hidden");$("payment").value="";renderCart()};
+    $("pay").onclick=()=>{const total=cartTotal(),amount=Number($("payment").value);if(!Number.isFinite(amount)||amount<0||$("payment").value===""){$("change").textContent=tr().paymentError;return}if(amount<total){$("change").textContent=`${tr().notEnough} ${total-amount} ${tr().currency}.`;return}changeAmount=amount-total;paid=true;$("change").textContent=`${tr().paid} ${changeAmount} ${tr().currency}.`;$("donationArea").classList.toggle("hidden",changeAmount<=0);$("donation").max=changeAmount;$("donation").value=0};
+    $("donate").onclick=()=>{const amount=Number($("donation").value);if(!paid||!Number.isInteger(amount)||amount<0||amount>changeAmount){$("donationResult").textContent=tr().donationError;return}changeAmount-=amount;$("donationResult").textContent=`${tr().donated} ${amount} ${tr().currency}. ${tr().remaining} ${changeAmount} ${tr().currency}.`;$("donation").max=changeAmount};
+    $("rate").onclick=()=>{const n=Number($("rating").value);$("ratingResult").textContent=Number.isInteger(n)&&n>=1&&n<=5?tr().ratingThanks+" "+"⭐".repeat(n):tr().ratingError};
+    setLanguage("cs");
+  </script>
 </body>
 </html>
